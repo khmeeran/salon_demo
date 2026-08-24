@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon & Spa | Chennai</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --c-ivory: #FBF9F4;
+            --c-charcoal: #1F1E1C;
+            --c-beige: #EBE4D8;
+            --c-champagne: #CDBBB1;
+            --c-text: #2C2B29;
+            --c-white: #FFFFFF;
+            
+            --f-serif: 'Cormorant Garamond', serif;
+            --f-sans: 'Manrope', sans-serif;
+            
+            --space-xs: 8px;
+            --space-s: 16px;
+            --space-m: 32px;
+            --space-l: 64px;
+            --space-xl: 100px;
+            
+            --transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--c-ivory);
+            color: var(--c-text);
+            font-family: var(--f-sans);
+            font-weight: 400;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: var(--f-serif); font-weight: 500; line-height: 1.1; color: var(--c-charcoal); }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        ul { list-style: none; }
+
+        /* Typography */
+        .eyebrow {
+            font-family: var(--f-sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: var(--c-charcoal);
+            display: block;
+            margin-bottom: var(--space-s);
+        }
+
+        .h-mega { font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.01em; margin-bottom: var(--space-s); color: var(--c-white); }
+        .h-section { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: var(--space-l); }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 14px 28px; font-family: var(--f-sans); font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;
+            transition: var(--transition); cursor: pointer; border: 1px solid transparent;
+        }
+        .btn-primary { background-color: var(--c-charcoal); color: var(--c-ivory); }
+        .btn-primary:hover { background-color: var(--c-champagne); color: var(--c-charcoal); }
+        
+        .btn-light { background-color: var(--c-ivory); color: var(--c-charcoal); }
+        .btn-light:hover { background-color: var(--c-champagne); color: var(--c-charcoal); }
+
+        .btn-outline { background-color: transparent; border-color: var(--c-charcoal); color: var(--c-charcoal); }
+        .btn-outline:hover { background-color: var(--c-charcoal); color: var(--c-ivory); }
+
+        /* Header */
+        .site-header {
+            position: fixed; top: 0; left: 0; right: 0;
+            padding: 24px 5%; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition); color: var(--c-ivory);
+        }
+        .site-header.scrolled {
+            background: rgba(251, 249, 244, 0.98); padding: 16px 5%;
+            border-bottom: 1px solid var(--c-beige); color: var(--c-charcoal);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        .site-header.scrolled .btn { border-color: var(--c-charcoal); color: var(--c-charcoal); }
+
+        .brand-logo { font-family: var(--f-serif); font-size: 1.8rem; letter-spacing: 0.05em; text-transform: uppercase; z-index: 1001; }
+        
+        .desktop-nav { display: flex; align-items: center; gap: var(--space-m); }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-links a { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0%; height: 1px; background: currentColor; transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; z-index: 1001; color: inherit; }
+
+        /* Mobile Menu */
+        .mobile-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--c-ivory);
+            z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: var(--space-m); opacity: 0; pointer-events: none; transition: var(--transition);
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: auto; }
+        .mobile-overlay a { font-family: var(--f-serif); font-size: 2.2rem; color: var(--c-charcoal); }
+
+        /* Trust Strip */
+        .trust-strip {
+            background: var(--c-beige); color: var(--c-charcoal); padding: 12px 5%;
+            display: flex; justify-content: space-around; align-items: center;
+            font-family: var(--f-sans); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+            flex-wrap: wrap; gap: 16px; text-align: center;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative; height: 100svh; width: 100%;
+            background-image: url('assets/images/hero.jpg'); background-size: cover; background-position: center;
+            display: flex; align-items: center; color: var(--c-ivory);
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(15,15,15,0.85) 0%, rgba(15,15,15,0.4) 45%, rgba(15,15,15,0.05) 100%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative; z-index: 2; padding: 0 5%; width: 100%; max-width: 1400px; margin: 0 auto;
+        }
+        .hero-subtitle { font-size: clamp(1.1rem, 2vw, 1.4rem); font-family: var(--f-sans); font-weight: 400; max-width: 500px; margin-bottom: 32px; color: var(--c-beige); }
+        .hero-services { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 24px; color: var(--c-champagne); }
+        .hero-ctas { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        
+        .btn-hero-secondary { font-family: var(--f-sans); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--c-ivory); padding-bottom: 4px; transition: var(--transition); }
+        .btn-hero-secondary:hover { color: var(--c-champagne); border-color: var(--c-champagne); }
+
+        /* Common Section */
+        section { padding: var(--space-xl) 5%; }
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+        .about-text p { font-size: 1.1rem; margin-bottom: 24px; color: var(--c-text); }
+        .about-features { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+        .feature { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.95rem; }
+        .feature::before { content: '✓'; color: var(--c-champagne); font-weight: bold; }
+        .about-img { width: 100%; aspect-ratio: 4/5; }
+
+        /* Services */
+        .services-section { background-color: var(--c-white); }
+        .services-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
+        
+        .service-category { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-l); align-items: center; }
+        .service-category:nth-child(even) { grid-template-columns: 2fr 1fr; }
+        .service-category:nth-child(even) .cat-img { order: 2; }
+        
+        .cat-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+        .cat-content h3 { font-size: 2.2rem; margin-bottom: 24px; color: var(--c-charcoal); }
+        
+        .menu-item { display: flex; align-items: baseline; margin-bottom: 16px; }
+        .menu-name { font-weight: 500; font-family: var(--f-sans); font-size: 1.1rem; color: var(--c-charcoal); }
+        .menu-leader { flex-grow: 1; border-bottom: 2px dotted var(--c-beige); margin: 0 16px; }
+        .menu-price { font-weight: 600; font-family: var(--f-sans); color: var(--c-charcoal); font-size: 1.1rem; }
+
+        /* Packages */
+        .packages-section { background-color: var(--c-charcoal); color: var(--c-ivory); }
+        .packages-section h2, .packages-section .eyebrow { color: var(--c-ivory); }
+        .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-m); }
+        .package-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 40px; text-align: center; }
+        .package-card h4 { color: var(--c-champagne); font-size: 1.8rem; margin-bottom: 12px; }
+        .package-card p { font-size: 0.95rem; opacity: 0.8; margin-bottom: 24px; }
+        .package-price { font-size: 1.4rem; font-weight: 600; font-family: var(--f-sans); margin-bottom: 32px; }
+
+        /* Bridal */
+        .bridal-section {
+            background-image: linear-gradient(rgba(31, 30, 28, 0.6), rgba(31, 30, 28, 0.8)), url('assets/images/bridal.jpg');
+            background-size: cover; background-position: center; color: var(--c-ivory);
+            text-align: center; padding: 120px 5%;
+        }
+        .bridal-section h2 { color: var(--c-ivory); margin-bottom: 24px; }
+
+        /* Transformations (Our Work) */
+        .transform-section { background-color: var(--c-ivory); text-align: center; }
+        .transform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); }
+        .transform-card { position: relative; overflow: hidden; }
+        .transform-card img { width: 100%; aspect-ratio: 4/3; }
+        .t-label { position: absolute; bottom: 20px; left: 20px; background: var(--c-ivory); color: var(--c-charcoal); padding: 6px 16px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* Reviews */
+        .reviews-section { background-color: var(--c-beige); text-align: center; }
+        .review-card { max-width: 800px; margin: 0 auto; padding: 40px; background: var(--c-ivory); box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+        .stars { color: #EAB308; font-size: 1.5rem; letter-spacing: 4px; margin-bottom: 20px; }
+        .review-text { font-family: var(--f-sans); font-size: 1.2rem; font-style: italic; margin-bottom: 24px; color: var(--c-charcoal); }
+        .review-author { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* Instagram */
+        .ig-strip { display: flex; width: 100%; position: relative; }
+        .ig-strip img { width: 20%; aspect-ratio: 1/1; }
+        .ig-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(31,30,28,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--c-ivory); }
+        .ig-overlay h3 { color: var(--c-ivory); font-family: var(--f-sans); font-size: 1.5rem; font-weight: 600; margin-bottom: 16px; letter-spacing: 0.05em; }
+
+        /* Contact / Footer */
+        .footer { background-color: var(--c-charcoal); color: var(--c-ivory); padding: 80px 5% 40px; }
+        .footer-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-bottom: 64px; }
+        .footer-map iframe { width: 100%; height: 350px; border: 0; }
+        
+        .footer-info h3 { color: var(--c-champagne); font-size: 2.5rem; margin-bottom: 24px; }
+        .contact-detail { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+        .contact-detail strong { font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--c-champagne); }
+        .contact-detail p { opacity: 0.9; }
+
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.6; }
+
+        /* Floating WhatsApp */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; display: flex; align-items: center;
+            background: #25D366; color: #fff; border-radius: 50px; padding: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 999; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); width: 56px; white-space: nowrap;
+        }
+        .wa-float:hover { width: 220px; padding: 14px 24px; }
+        .wa-icon { width: 28px; height: 28px; fill: currentColor; flex-shrink: 0; }
+        .wa-text { opacity: 0; margin-left: 12px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; transition: opacity 0.3s; }
+        .wa-float:hover .wa-text { opacity: 1; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid, .service-category, .footer-layout { grid-template-columns: 1fr; }
+            .service-category:nth-child(even) { grid-template-columns: 1fr; }
+            .service-category:nth-child(even) .cat-img { order: -1; }
+            .cat-img { aspect-ratio: 16/9; }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            section { padding: var(--space-l) 5%; }
+            .h-mega { font-size: 3.5rem; }
+            .h-section { font-size: 2.2rem; }
+            .hero-ctas { flex-direction: column; align-items: stretch; text-align: center; }
+            .btn { width: 100%; }
+            .trust-strip { flex-direction: column; gap: 8px; }
+            .transform-grid { grid-template-columns: 1fr; }
+            .ig-strip { flex-wrap: wrap; }
+            .ig-strip img { width: 50%; }
+            .footer-bottom { flex-direction: column; gap: 16px; align-items: center; }
+            
+            /* Mobile WA Pill */
+            .wa-float { width: auto; padding: 12px 20px; bottom: 20px; right: 20px; border-radius: 30px; }
+            .wa-text { opacity: 1; margin-left: 8px; font-size: 0.8rem; }
+            .wa-icon { width: 20px; height: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header" id="header">
+        <a href="#home" class="brand-logo" style="color: inherit;">Luxe</a>
+        <div class="desktop-nav">
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#packages">Packages</a>
+                <a href="#bridal">Bridal</a>
+                <a href="#reviews">Reviews</a>
+            </nav>
+            <a href="https://wa.me/919876543210" class="btn btn-outline" style="border-color: currentColor;" target="_blank">Book Appointment</a>
+        </div>
+        <button class="mobile-menu-btn" id="menuBtn">Menu</button>
+    </header>
+
+    <div class="mobile-overlay" id="mobileMenu">
+        <a href="#about" class="menu-link">About</a>
+        <a href="#services" class="menu-link">Services</a>
+        <a href="#packages" class="menu-link">Packages</a>
+        <a href="#bridal" class="menu-link">Bridal</a>
+        <a href="#reviews" class="menu-link">Reviews</a>
+        <a href="#contact" class="menu-link">Contact</a>
+    </div>
+
+    <main>
+        
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="eyebrow" style="color: var(--c-ivory);">Luxe Salon & Spa · Chennai</span>
+                <h1 class="h-mega">BEAUTY,<br><i>REFINED.</i></h1>
+                <div class="hero-services">Hair • Skin • Beauty • Bridal</div>
+                <p class="hero-subtitle">Premium beauty rituals and personalized salon services designed for you.</p>
+                <div class="hero-ctas">
+                    <a href="https://wa.me/919876543210" class="btn btn-light" target="_blank">Book on WhatsApp</a>
+                    <a href="#services" class="btn-hero-secondary">View Services</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="trust-strip">
+            <span>4.9 ★ Google Rating</span>
+            <span>500+ Happy Clients</span>
+            <span>Chennai</span>
+            <span>Open Today</span>
+        </div>
+
+        <section id="about" class="container about-grid">
+            <div class="about-text">
+                <span class="eyebrow">About Luxe</span>
+                <h2 class="h-section">Your trusted salon in Chennai.</h2>
+                <p>A modern salon offering professional hair, beauty, skin, and bridal services in a comfortable, hygienic, and welcoming environment.</p>
+                <p>Whether you need a quick styling update or full bridal glam, we ensure you leave looking and feeling your absolute best.</p>
+                
+                <div class="about-features">
+                    <div class="feature">Experienced Professional Stylists</div>
+                    <div class="feature">Premium Authentic Products</div>
+                    <div class="feature">100% Hygienic Environment</div>
+                    <div class="feature">Personalised Consultations</div>
+                </div>
+            </div>
+            <div>
+                <img src="assets/images/hero.jpg" alt="Salon Interior" class="about-img">
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: var(--space-xl);">
+                    <span class="eyebrow">Service Menu</span>
+                    <h2 class="h-section">What We Offer</h2>
+                </div>
+
+                <div class="services-grid">
+                    
+                    <!-- Hair -->
+                    <div class="service-category">
+                        <img src="assets/images/hair.jpg" alt="Hair Services" class="cat-img">
+                        <div class="cat-content">
+                            <h3>Hair</h3>
+                            <ul>
+                                <li class="menu-item"><span class="menu-name">Haircut & Styling</span><span class="menu-leader"></span><span class="menu-price">₹799</span></li>
+                                <li class="menu-item"><span class="menu-name">Hair Wash & Blow Dry</span><span class="menu-leader"></span><span class="menu-price">₹499</span></li>
+                                <li class="menu-item"><span class="menu-name">Global Hair Colour</span><span class="menu-leader"></span><span class="menu-price">₹2,499</span></li>
+                                <li class="menu-item"><span class="menu-name">Highlights</span><span class="menu-leader"></span><span class="menu-price">₹1,999</span></li>
+                                <li class="menu-item"><span class="menu-name">Balayage</span><span class="menu-leader"></span><span class="menu-price">₹3,499</span></li>
+                                <li class="menu-item"><span class="menu-name">Keratin Treatment</span><span class="menu-leader"></span><span class="menu-price">₹3,999</span></li>
+                                <li class="menu-item"><span class="menu-name">Hair Smoothening</span><span class="menu-leader"></span><span class="menu-price">₹3,499</span></li>
+                                <li class="menu-item"><span class="menu-name">Hair Spa</span><span class="menu-leader"></span><span class="menu-price">₹999</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Skin -->
+                    <div class="service-category">
+                        <div class="cat-content">
+                            <h3>Skin</h3>
+                            <ul>
+                                <li class="menu-item"><span class="menu-name">Basic Cleanup</span><span class="menu-leader"></span><span class="menu-price">₹699</span></li>
+                                <li class="menu-item"><span class="menu-name">Glow Facial</span><span class="menu-leader"></span><span class="menu-price">₹1,499</span></li>
+                                <li class="menu-item"><span class="menu-name">De-Tan Treatment</span><span class="menu-leader"></span><span class="menu-price">₹499</span></li>
+                                <li class="menu-item"><span class="menu-name">Bleach</span><span class="menu-leader"></span><span class="menu-price">₹399</span></li>
+                                <li class="menu-item"><span class="menu-name">Hydra Facial</span><span class="menu-leader"></span><span class="menu-price">₹2,999</span></li>
+                                <li class="menu-item"><span class="menu-name">Acne Care Ritual</span><span class="menu-leader"></span><span class="menu-price">₹1,799</span></li>
+                            </ul>
+                        </div>
+                        <img src="assets/images/skin.jpg" alt="Skin Services" class="cat-img">
+                    </div>
+
+                    <!-- Beauty -->
+                    <div class="service-category">
+                        <img src="assets/images/beauty.jpg" alt="Beauty Services" class="cat-img">
+                        <div class="cat-content">
+                            <h3>Beauty</h3>
+                            <ul>
+                                <li class="menu-item"><span class="menu-name">Eyebrow Threading</span><span class="menu-leader"></span><span class="menu-price">₹99</span></li>
+                                <li class="menu-item"><span class="menu-name">Full Face Threading</span><span class="menu-leader"></span><span class="menu-price">₹299</span></li>
+                                <li class="menu-item"><span class="menu-name">Full Arms Waxing</span><span class="menu-leader"></span><span class="menu-price">₹399</span></li>
+                                <li class="menu-item"><span class="menu-name">Full Legs Waxing</span><span class="menu-leader"></span><span class="menu-price">₹499</span></li>
+                                <li class="menu-item"><span class="menu-name">Classic Manicure</span><span class="menu-leader"></span><span class="menu-price">₹499</span></li>
+                                <li class="menu-item"><span class="menu-name">Classic Pedicure</span><span class="menu-leader"></span><span class="menu-price">₹599</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Men -->
+                    <div class="service-category">
+                        <div class="cat-content">
+                            <h3>Men</h3>
+                            <ul>
+                                <li class="menu-item"><span class="menu-name">Men's Haircut</span><span class="menu-leader"></span><span class="menu-price">₹399</span></li>
+                                <li class="menu-item"><span class="menu-name">Beard Styling</span><span class="menu-leader"></span><span class="menu-price">₹199</span></li>
+                                <li class="menu-item"><span class="menu-name">Men's Hair Colour</span><span class="menu-leader"></span><span class="menu-price">₹999</span></li>
+                                <li class="menu-item"><span class="menu-name">Men's Glow Facial</span><span class="menu-leader"></span><span class="menu-price">₹999</span></li>
+                            </ul>
+                        </div>
+                        <img src="assets/images/men.jpg" alt="Men's Services" class="cat-img">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="packages-section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: var(--space-xl);">
+                    <span class="eyebrow">Special Offers</span>
+                    <h2 class="h-section">Signature Packages</h2>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card">
+                        <h4>Bridal Glam</h4>
+                        <p>Bridal Makeup + Hair Styling + Saree Draping</p>
+                        <div class="package-price">From ₹12,999</div>
+                        <a href="https://wa.me/919876543210" class="btn btn-light" target="_blank">Enquire</a>
+                    </div>
+                    <div class="package-card">
+                        <h4>Glow Package</h4>
+                        <p>Basic Cleanup + Glow Facial + De-Tan</p>
+                        <div class="package-price">₹1,999</div>
+                        <a href="https://wa.me/919876543210" class="btn btn-light" target="_blank">Book Now</a>
+                    </div>
+                    <div class="package-card">
+                        <h4>Hair Revival</h4>
+                        <p>Hair Spa + Deep Conditioning + Trim & Style</p>
+                        <div class="package-price">₹2,499</div>
+                        <a href="https://wa.me/919876543210" class="btn btn-light" target="_blank">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="bridal" class="bridal-section">
+            <h2 class="h-mega">YOUR BIG DAY,<br><i>BEAUTIFULLY DONE.</i></h2>
+            <p style="font-size: 1.2rem; margin-bottom: 32px; font-family: var(--f-sans);">Professional Bridal Makeup, Hair & Draping Services.</p>
+            <a href="https://wa.me/919876543210" class="btn btn-light" target="_blank">Enquire For Bridal Package</a>
+        </section>
+
+        <section class="transform-section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: var(--space-l);">
+                    <span class="eyebrow">Our Work</span>
+                    <h2 class="h-section">Transformations</h2>
+                </div>
+                <div class="transform-grid">
+                    <div class="transform-card">
+                        <img src="assets/images/trans1.jpg" alt="Hair Color Transformation">
+                        <div class="t-label">Hair Colour</div>
+                    </div>
+                    <div class="transform-card">
+                        <img src="assets/images/trans2.jpg" alt="Bridal Makeup">
+                        <div class="t-label">Bridal Makeup</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <span class="eyebrow" style="margin-bottom: 24px;">Customer Reviews</span>
+                <div class="review-card">
+                    <div style="font-weight: 600; margin-bottom: 8px;">4.9 / 5 Google Reviews</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Very professional service. Loved my haircut and the staff were really friendly. The salon is very clean and hygienic."</p>
+                    <div class="review-author">— Sneha P.</div>
+                </div>
+                <div class="review-card" style="margin-top: 24px;">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Got my bridal makeup done here. The finish was beautiful and everything was done on time. Highly recommend for brides."</p>
+                    <div class="review-author">— Divya K.</div>
+                </div>
+                <p style="margin-top: 16px; font-size: 0.8rem; opacity: 0.5;">(Demo Content - Represents real Google Reviews format)</p>
+            </div>
+        </section>
+        
+        <section class="ig-strip">
+            <img src="assets/images/ig1.jpg" alt="IG 1">
+            <img src="assets/images/ig2.jpg" alt="IG 2">
+            <img src="assets/images/ig3.jpg" alt="IG 3">
+            <img src="assets/images/ig4.jpg" alt="IG 4">
+            <img src="assets/images/ig5.jpg" alt="IG 5" style="display: none;">
+            <div class="ig-overlay">
+                <h3>@luxesalonchennai</h3>
+                <a href="#" class="btn btn-light" style="padding: 10px 20px; font-size: 0.75rem;">Follow Us</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-layout">
+                <div class="footer-info">
+                    <span class="eyebrow" style="color: var(--c-champagne);">Find Us</span>
+                    <h3>Book Your Visit</h3>
+                    
+                    <div class="contact-detail">
+                        <strong>Address</strong>
+                        <p>123 Premiere Avenue, Ground Floor<br>Anna Nagar, Chennai 600040</p>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <strong>Contact</strong>
+                        <p>+91 98765 43210</p>
+                        <a href="https://wa.me/919876543210" style="text-decoration: underline; color: var(--c-champagne);">WhatsApp Us</a>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <strong>Opening Hours</strong>
+                        <p>Mon - Sat: 10:00 AM - 9:00 PM<br>Sunday: 11:00 AM - 8:00 PM</p>
+                    </div>
+                </div>
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.4!2d80.21!3d13.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzQ4LjAiTiA4MMKwMTInMzYuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Demo Website Template.</p>
+                <div style="display: flex; gap: 16px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/919876543210" class="wa-float" target="_blank">
+        <svg class="wa-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="wa-text">WHATSAPP BOOKING</span>
+    </a>
+
+    <script>
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            menuBtn.textContent = mobileMenu.classList.contains('active') ? 'Close' : 'Menu';
+        });
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuBtn.textContent = 'Menu';
+            });
+        });
+    </script>
+</body>
+</html>
